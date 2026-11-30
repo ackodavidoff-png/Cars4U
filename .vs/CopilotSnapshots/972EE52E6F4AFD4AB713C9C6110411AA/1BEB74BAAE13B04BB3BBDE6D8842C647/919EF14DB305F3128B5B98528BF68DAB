@@ -1,0 +1,50 @@
+﻿using MockQueryable;
+using Moq;
+using System;
+using System.Collections.Generic;
+using System.Text;
+using WebApplication1.Data.Models;
+using WebApplication1.Data.Repository.Contracts;
+using WebApplication1.Services.Core;
+
+namespace WebApplication1.Services.Tests
+{
+    [TestFixture]
+    public class FavoriteServiceTests
+    {
+        private Mock<IFavoriteRepository> favoriteRepositoryMock;
+        private IFavoriteService favoriteService;
+        [SetUp]
+        public void Setup()
+        {
+            favoriteRepositoryMock = new Mock<IFavoriteRepository>();
+            favoriteService = new FavoriteService(favoriteRepositoryMock.Object);
+        }
+        [Test]
+        public void Test00_Positive()
+        {
+            Assert.Pass();
+        }
+
+        //Tests for AddToFavoritesAsync() method
+        //Test 1 - AddToFavoritesAsync() should return true if the favorite was added successfully
+        [Test]
+        public async Task Test01_AddToFavoritesAsync_ShouldReturnTrue_Positive()
+        {
+            //Arrange
+            string userId = "1";
+            Guid carId = Guid.NewGuid();
+            ApplicationUser user = new ApplicationUser() { Id = userId, FirstName = "John", LastName = "Doe" };
+            Car car = new Car() { Id = carId, Brand = "Toyota", Model = "Camry", SellerId = userId, Seller = user };
+            List<Favorite> favorites = new List<Favorite>();
+            favoriteRepositoryMock.Setup(x => x.GetAllAsNoTracking()).Returns(favorites.BuildMock());
+            //favoriteRepositoryMock.Setup(x => x.Add(It.IsAny<Favorite>()));
+            //favoriteRepositoryMock.Setup(x => x.SaveChangesAsync()).ReturnsAsync(1);
+            //Act
+            bool result = await favoriteService.AddToFavoritesAsync(userId, carId);
+            //Assert
+            Assert.That(favorites.Count, Is.EqualTo(1));
+            Assert.That(result, Is.True);
+        }
+    }
+}

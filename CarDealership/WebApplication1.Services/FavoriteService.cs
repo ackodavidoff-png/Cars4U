@@ -15,27 +15,21 @@ namespace WebApplication1.Services
         }
         public async Task<bool> AddToFavoritesAsync(string userId, Guid carId)
         {
-            //if (carId <= 0)
-            //{
-            //    return false;
-            //}
-            //if (userId <= 0)
-            //{
-            //    return false;
-            //}
-            bool doesItemExists = await favoriteRepository.GetAllAsNoTracking().AnyAsync(f => f.CarId == carId && f.UserId == userId);
+
             try
             {
-                if (!doesItemExists)
+                bool doesItemExists = await favoriteRepository.GetAllAsNoTracking().AnyAsync(f => f.CarId == carId && f.UserId == userId);
+                if (doesItemExists)
                 {
-                    Favorite favCar = new Favorite()
-                    {
-                        UserId = userId,
-                        CarId = carId
-                    };
-                    favoriteRepository.Add(favCar);
-                    await favoriteRepository.SaveChangesAsync();
+                    return false;
                 }
+                Favorite favCar = new Favorite()
+                {
+                    UserId = userId,
+                    CarId = carId
+                };
+                favoriteRepository.Add(favCar);
+                await favoriteRepository.SaveChangesAsync();
             }
             catch
             {
@@ -46,16 +40,13 @@ namespace WebApplication1.Services
 
         public async Task<bool> RemoveFromFavoritesAsync(string userId, Guid carId)
         {
-            //if (carId <= 0)
-            //{
-            //    return false;
-            //}
-            //if (userId <= 0)
-            //{
-            //    return false;
-            //}
             try
             {
+                bool doesItemExists = await favoriteRepository.GetAllAsNoTracking().AnyAsync(f => f.CarId == carId && f.UserId == userId);
+                if (!doesItemExists)
+                {
+                    return false;
+                }
                 Favorite? favorite = await favoriteRepository.GetAllAsNoTracking().Include(f => f.Car).ThenInclude(f => f.Seller).FirstOrDefaultAsync(f => f.UserId == userId && f.CarId == carId);
                 if (favorite == null)
                 {
