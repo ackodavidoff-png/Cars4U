@@ -1157,5 +1157,506 @@ namespace WebApplication1.Services.Tests
                 Assert.That(searchResults.ElementAt(i).Model, Is.EqualTo(expected.ElementAt(i).Model));
             }
         }
+
+        //Test 26 - ShowSearchResults() returns all the cars with matching model name when brand name is lowercase
+        [Test]
+        public void Test26_ShowSearchResultsReturnsAllTheCarsWithMatchingModelNameWhenBrandNameIsLowercase()
+        {
+            //Arrange
+            string userId = Guid.NewGuid().ToString();
+            List<Town> towns = new List<Town>
+            {
+                new Town
+                {
+                    Id = 1,
+                    Name = "TestTown"
+                }
+            };
+            List<ApplicationUser> users = new List<ApplicationUser>()
+            {
+                new ApplicationUser
+                {
+                    Id = userId,
+                    FirstName = "Test",
+                    LastName = "User",
+                    UserName = "testuser",
+                    Email = "testuser@example.com", //This is a valid email address for testing purposes
+                    PhoneNumber = "0888555123", //This is a valid phone number for testing purposes. DO NOT use this phone number for any other purposes. DO NOT call this number. It is used for testing purposes only.
+                    Town = towns[0]
+                }
+            };
+            List<Car> cars = new List<Car>()
+            {
+                new Car()
+                {
+                    Id = Guid.NewGuid(),
+                    Image = new byte[] { 1, 2, 3 },
+                    Brand = "Toyota",
+                    Model = "Camry",
+                    Year = 2020,
+                    Price = 25000,
+                    Mileage = 10000,
+                    EngineType = EngineType.Gasoline,
+                    TransmissionType = TransmissionType.Automatic,
+                    HorsePower = 200,
+                    State = State.New,
+                    Description = "A reliable car.",
+                    SellerId = userId,
+                    CreatedOn = DateTime.Now
+                },
+                new Car()
+                {
+                    Id = Guid.NewGuid(),
+                    Image = new byte[] {1, 3, 2},
+                    Brand = "Honda",
+                    Model = "Accord",
+                    Year = 2019,
+                    Price = 22000,
+                    Mileage = 15000,
+                    EngineType = EngineType.Gasoline,
+                    TransmissionType = TransmissionType.Manual,
+                    HorsePower = 180,
+                    State = State.Used,
+                    Description = "A sporty car.",
+                    SellerId = userId,
+                    CreatedOn = DateTime.Now
+                },
+                new Car()
+                {
+                    Id = Guid.NewGuid(),
+                    Brand = "Toyota",
+                    Model = "Yaris",
+                    Year = 2016,
+                    Price = 5000,
+                    Mileage = 120000,
+                    EngineType = EngineType.Hybrid,
+                    TransmissionType = TransmissionType.Automatic,
+                    HorsePower = 150,
+                    State = State.Used,
+                    Description = "Totally preserved car, suitable for in-town and highway driving. The price is negotiable.",
+                    SellerId = userId,
+                    CreatedOn = DateTime.Now
+                }
+            };
+
+            string brandNameToSearch = "toyota";
+
+            IQueryable<Car> carsQueryableMock = cars.BuildMock();
+            carRepositoryMock.Setup(repository => repository.GetAll())
+                .Returns(carsQueryableMock);
+
+            IEnumerable<Car> expected = cars.Where(c => c.Brand.ToLower() == brandNameToSearch);
+
+            //Act
+            IEnumerable<Car> searchResults = carService.ShowSearchResults(brandNameToSearch);
+
+            //Assert
+            Assert.That(searchResults.Count(), Is.EqualTo(2));
+            for (int i = 0; i < searchResults.Count(); i++)
+            {
+                Assert.That(searchResults.ElementAt(i).Brand.ToLower(), Is.EqualTo(brandNameToSearch));
+                Assert.That(searchResults.ElementAt(i).Model, Is.EqualTo(expected.ElementAt(i).Model));
+            }
+        }
+
+        //Test 27 - ShowSearchResults() returns all the cars with matching model name when brand name is uppercase
+        [Test]
+        public void Test27_ShowSearchResultsReturnsAllTheCarsWithMatchingModelNameWhenBrandNameIsUppercase()
+        {
+            //Arrange
+            string userId = Guid.NewGuid().ToString();
+            List<Town> towns = new List<Town>
+            {
+                new Town
+                {
+                    Id = 1,
+                    Name = "TestTown"
+                }
+            };
+            List<ApplicationUser> users = new List<ApplicationUser>()
+            {
+                new ApplicationUser
+                {
+                    Id = userId,
+                    FirstName = "Test",
+                    LastName = "User",
+                    UserName = "testuser",
+                    Email = "testuser@example.com", //This is a valid email address for testing purposes
+                    PhoneNumber = "0888555123", //This is a valid phone number for testing purposes. DO NOT use this phone number for any other purposes. DO NOT call this number. It is used for testing purposes only.
+                    Town = towns[0]
+                }
+            };
+            List<Car> cars = new List<Car>()
+            {
+                new Car()
+                {
+                    Id = Guid.NewGuid(),
+                    Image = new byte[] { 1, 2, 3 },
+                    Brand = "Toyota",
+                    Model = "Camry",
+                    Year = 2020,
+                    Price = 25000,
+                    Mileage = 10000,
+                    EngineType = EngineType.Gasoline,
+                    TransmissionType = TransmissionType.Automatic,
+                    HorsePower = 200,
+                    State = State.New,
+                    Description = "A reliable car.",
+                    SellerId = userId,
+                    CreatedOn = DateTime.Now
+                },
+                new Car()
+                {
+                    Id = Guid.NewGuid(),
+                    Image = new byte[] {1, 3, 2},
+                    Brand = "Honda",
+                    Model = "Accord",
+                    Year = 2019,
+                    Price = 22000,
+                    Mileage = 15000,
+                    EngineType = EngineType.Gasoline,
+                    TransmissionType = TransmissionType.Manual,
+                    HorsePower = 180,
+                    State = State.Used,
+                    Description = "A sporty car.",
+                    SellerId = userId,
+                    CreatedOn = DateTime.Now
+                },
+                new Car()
+                {
+                    Id = Guid.NewGuid(),
+                    Brand = "Toyota",
+                    Model = "Yaris",
+                    Year = 2016,
+                    Price = 5000,
+                    Mileage = 120000,
+                    EngineType = EngineType.Hybrid,
+                    TransmissionType = TransmissionType.Automatic,
+                    HorsePower = 150,
+                    State = State.Used,
+                    Description = "Totally preserved car, suitable for in-town and highway driving. The price is negotiable.",
+                    SellerId = userId,
+                    CreatedOn = DateTime.Now
+                }
+            };
+
+            string brandNameToSearch = "TOYOTA";
+
+            IQueryable<Car> carsQueryableMock = cars.BuildMock();
+            carRepositoryMock.Setup(repository => repository.GetAll())
+                .Returns(carsQueryableMock);
+
+            IEnumerable<Car> expected = cars.Where(c => c.Brand.ToUpper() == brandNameToSearch);
+
+            //Act
+            IEnumerable<Car> searchResults = carService.ShowSearchResults(brandNameToSearch);
+
+            //Assert
+            Assert.That(searchResults.Count(), Is.EqualTo(2));
+            for (int i = 0; i < searchResults.Count(); i++)
+            {
+                Assert.That(searchResults.ElementAt(i).Brand.ToUpper(), Is.EqualTo(brandNameToSearch));
+                Assert.That(searchResults.ElementAt(i).Model, Is.EqualTo(expected.ElementAt(i).Model));
+            }
+        }
+
+        //Test 28 - ShowSearchResults() returns all the cars with matching model name when brand name is mixed case
+        [Test]
+        public void Test28_ShowSearchResultsReturnsAllTheCarsWithMatchingModelNameWhenBrandNameIsMixedCase()
+        {
+            //Arrange
+            string userId = Guid.NewGuid().ToString();
+            List<Town> towns = new List<Town>
+            {
+                new Town
+                {
+                    Id = 1,
+                    Name = "TestTown"
+                }
+            };
+            List<ApplicationUser> users = new List<ApplicationUser>()
+            {
+                new ApplicationUser
+                {
+                    Id = userId,
+                    FirstName = "Test",
+                    LastName = "User",
+                    UserName = "testuser",
+                    Email = "testuser@example.com", //This is a valid email address for testing purposes
+                    PhoneNumber = "0888555123", //This is a valid phone number for testing purposes. DO NOT use this phone number for any other purposes. DO NOT call this number. It is used for testing purposes only.
+                    Town = towns[0]
+                }
+            };
+            List<Car> cars = new List<Car>()
+            {
+                new Car()
+                {
+                    Id = Guid.NewGuid(),
+                    Image = new byte[] { 1, 2, 3 },
+                    Brand = "Toyota",
+                    Model = "Camry",
+                    Year = 2020,
+                    Price = 25000,
+                    Mileage = 10000,
+                    EngineType = EngineType.Gasoline,
+                    TransmissionType = TransmissionType.Automatic,
+                    HorsePower = 200,
+                    State = State.New,
+                    Description = "A reliable car.",
+                    SellerId = userId,
+                    CreatedOn = DateTime.Now
+                },
+                new Car()
+                {
+                    Id = Guid.NewGuid(),
+                    Image = new byte[] {1, 3, 2},
+                    Brand = "Honda",
+                    Model = "Accord",
+                    Year = 2019,
+                    Price = 22000,
+                    Mileage = 15000,
+                    EngineType = EngineType.Gasoline,
+                    TransmissionType = TransmissionType.Manual,
+                    HorsePower = 180,
+                    State = State.Used,
+                    Description = "A sporty car.",
+                    SellerId = userId,
+                    CreatedOn = DateTime.Now
+                },
+                new Car()
+                {
+                    Id = Guid.NewGuid(),
+                    Brand = "Toyota",
+                    Model = "Yaris",
+                    Year = 2016,
+                    Price = 5000,
+                    Mileage = 120000,
+                    EngineType = EngineType.Hybrid,
+                    TransmissionType = TransmissionType.Automatic,
+                    HorsePower = 150,
+                    State = State.Used,
+                    Description = "Totally preserved car, suitable for in-town and highway driving. The price is negotiable.",
+                    SellerId = userId,
+                    CreatedOn = DateTime.Now
+                }
+            };
+
+            string brandNameToSearch = "ToYoTa";
+
+            IQueryable<Car> carsQueryableMock = cars.BuildMock();
+            carRepositoryMock.Setup(repository => repository.GetAll())
+                .Returns(carsQueryableMock);
+
+            IEnumerable<Car> expected = cars.Where(c => c.Brand.ToLower() == brandNameToSearch.ToLower());
+
+            //Act
+            IEnumerable<Car> searchResults = carService.ShowSearchResults(brandNameToSearch);
+
+            //Assert
+            Assert.That(searchResults.Count(), Is.EqualTo(2));
+            for (int i = 0; i < searchResults.Count(); i++)
+            {
+                Assert.That(searchResults.ElementAt(i).Brand.ToLower(), Is.EqualTo(brandNameToSearch.ToLower()));
+                Assert.That(searchResults.ElementAt(i).Model, Is.EqualTo(expected.ElementAt(i).Model));
+            }
+        }
+
+        //Test 29 - ShowSearchResults() returns all the cars if the search text is not fully matching the brand name
+        [Test]
+        public void Test29_ShowSearchResultsReturnsAllTheCarsIfTheSearchTextIsNotFullyMatchingTheBrandName()
+        {
+            //Arrange
+            string userId = Guid.NewGuid().ToString();
+            List<Town> towns = new List<Town>
+            {
+                new Town
+                {
+                    Id = 1,
+                    Name = "TestTown"
+                }
+            };
+            List<ApplicationUser> users = new List<ApplicationUser>()
+            {
+                new ApplicationUser
+                {
+                    Id = userId,
+                    FirstName = "Test",
+                    LastName = "User",
+                    UserName = "testuser",
+                    Email = "testuser@example.com", //This is a valid email address for testing purposes
+                    PhoneNumber = "0888555123", //This is a valid phone number for testing purposes. DO NOT use this phone number for any other purposes. DO NOT call this number. It is used for testing purposes only.
+                    Town = towns[0]
+                }
+            };
+            List<Car> cars = new List<Car>()
+            {
+                new Car()
+                {
+                    Id = Guid.NewGuid(),
+                    Image = new byte[] { 1, 2, 3 },
+                    Brand = "Toyota",
+                    Model = "Camry",
+                    Year = 2020,
+                    Price = 25000,
+                    Mileage = 10000,
+                    EngineType = EngineType.Gasoline,
+                    TransmissionType = TransmissionType.Automatic,
+                    HorsePower = 200,
+                    State = State.New,
+                    Description = "A reliable car.",
+                    SellerId = userId,
+                    CreatedOn = DateTime.Now
+                },
+                new Car()
+                {
+                    Id = Guid.NewGuid(),
+                    Image = new byte[] {1, 3, 2},
+                    Brand = "Honda",
+                    Model = "Accord",
+                    Year = 2019,
+                    Price = 22000,
+                    Mileage = 15000,
+                    EngineType = EngineType.Gasoline,
+                    TransmissionType = TransmissionType.Manual,
+                    HorsePower = 180,
+                    State = State.Used,
+                    Description = "A sporty car.",
+                    SellerId = userId,
+                    CreatedOn = DateTime.Now
+                },
+                new Car()
+                {
+                    Id = Guid.NewGuid(),
+                    Brand = "Toyota",
+                    Model = "Yaris",
+                    Year = 2016,
+                    Price = 5000,
+                    Mileage = 120000,
+                    EngineType = EngineType.Hybrid,
+                    TransmissionType = TransmissionType.Automatic,
+                    HorsePower = 150,
+                    State = State.Used,
+                    Description = "Totally preserved car, suitable for in-town and highway driving. The price is negotiable.",
+                    SellerId = userId,
+                    CreatedOn = DateTime.Now
+                }
+            };
+
+            string brandNameToSearch = "Toy";
+
+            IQueryable<Car> carsQueryableMock = cars.BuildMock();
+            carRepositoryMock.Setup(repository => repository.GetAll())
+                .Returns(carsQueryableMock);
+
+            IEnumerable<Car> expected = cars.Where(c => c.Brand.Contains(brandNameToSearch));
+
+            //Act
+            IEnumerable<Car> searchResults = carService.ShowSearchResults(brandNameToSearch);
+
+            //Assert
+            Assert.That(searchResults.Count(), Is.EqualTo(2));
+            for (int i = 0; i < searchResults.Count(); i++)
+            {
+                Assert.That(searchResults.ElementAt(i).Brand.Contains(brandNameToSearch), Is.True);
+                Assert.That(searchResults.ElementAt(i).Model, Is.EqualTo(expected.ElementAt(i).Model));
+            }
+        }
+
+        //Test 30 - ShowSearchResults() returns an empty collection if there are no cars with matching brand name
+        [Test]
+        public void Test30_ShowSearchResultsReturnsEmptyCollectionIfThereAreNoCarsWithMatchingBrandName()
+        {
+            //Arrange
+            string userId = Guid.NewGuid().ToString();
+            List<Town> towns = new List<Town>
+            {
+                new Town
+                {
+                    Id = 1,
+                    Name = "TestTown"
+                }
+            };
+            List<ApplicationUser> users = new List<ApplicationUser>()
+            {
+                new ApplicationUser
+                {
+                    Id = userId,
+                    FirstName = "Test",
+                    LastName = "User",
+                    UserName = "testuser",
+                    Email = "testuser@example.com", //This is a valid email address for testing purposes
+                    PhoneNumber = "0888555123", //This is a valid phone number for testing purposes. DO NOT use this phone number for any other purposes. DO NOT call this number. It is used for testing purposes only.
+                    Town = towns[0]
+                }
+            };
+            List<Car> cars = new List<Car>()
+            {
+                new Car()
+                {
+                    Id = Guid.NewGuid(),
+                    Image = new byte[] { 1, 2, 3 },
+                    Brand = "Toyota",
+                    Model = "Camry",
+                    Year = 2020,
+                    Price = 25000,
+                    Mileage = 10000,
+                    EngineType = EngineType.Gasoline,
+                    TransmissionType = TransmissionType.Automatic,
+                    HorsePower = 200,
+                    State = State.New,
+                    Description = "A reliable car.",
+                    SellerId = userId,
+                    CreatedOn = DateTime.Now
+                },
+                new Car()
+                {
+                    Id = Guid.NewGuid(),
+                    Image = new byte[] {1, 3, 2},
+                    Brand = "Honda",
+                    Model = "Accord",
+                    Year = 2019,
+                    Price = 22000,
+                    Mileage = 15000,
+                    EngineType = EngineType.Gasoline,
+                    TransmissionType = TransmissionType.Manual,
+                    HorsePower = 180,
+                    State = State.Used,
+                    Description = "A sporty car.",
+                    SellerId = userId,
+                    CreatedOn = DateTime.Now
+                },
+                new Car()
+                {
+                    Id = Guid.NewGuid(),
+                    Brand = "Toyota",
+                    Model = "Yaris",
+                    Year = 2016,
+                    Price = 5000,
+                    Mileage = 120000,
+                    EngineType = EngineType.Hybrid,
+                    TransmissionType = TransmissionType.Automatic,
+                    HorsePower = 150,
+                    State = State.Used,
+                    Description = "Totally preserved car, suitable for in-town and highway driving. The price is negotiable.",
+                    SellerId = userId,
+                    CreatedOn = DateTime.Now
+                }
+            };
+
+            string brandNameToSearch = "Ford";
+
+            IQueryable<Car> carsQueryableMock = cars.BuildMock();
+            carRepositoryMock.Setup(repository => repository.GetAll())
+                .Returns(carsQueryableMock);
+
+            IEnumerable<Car> expected = cars.Where(c => c.Brand.Contains(brandNameToSearch));
+
+            //Act
+            IEnumerable<Car> searchResults = carService.ShowSearchResults(brandNameToSearch);
+
+            //Assert
+            Assert.That(searchResults, Is.Empty);
+            Assert.That(brandNameToSearch, Is.EqualTo("Ford"));
+        }
     }
 }
