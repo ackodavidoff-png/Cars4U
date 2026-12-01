@@ -24,6 +24,10 @@ namespace WebApplication1.Services
 
         public async Task<bool> CreateTownAsync(string name)
         {
+            if (string.IsNullOrEmpty(name))
+            {
+                return false;
+            }
             bool townAlreadyExists = await townRepository.GetAllAsNoTracking().AnyAsync(t => t.Name == name);
             if (townAlreadyExists)
             {
@@ -55,6 +59,10 @@ namespace WebApplication1.Services
         {
             Town? town = await townRepository.GetAllAsNoTracking().FirstOrDefaultAsync(t => t.Id == id);
             if (town == null)
+            {
+                return false;
+            }
+            if (town.Users.Any())
             {
                 return false;
             }
