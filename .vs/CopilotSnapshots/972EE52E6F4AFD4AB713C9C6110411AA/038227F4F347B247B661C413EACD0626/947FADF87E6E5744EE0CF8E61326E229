@@ -1,0 +1,292 @@
+﻿@using static WebApplication1.GCommon.ApplicationConstants
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>@ViewData["Title"] - Cars4U</title>
+        <script type="importmap"></script>
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/WebApplication1.styles.css" asp-append-version="true" />
+    </head>
+    <body>
+        <partial name="_NotificationsPartial" />
+        <header>
+            <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light frutiger-navbar mb-3">
+                <span class="aero-bubble aero-bubble-one" aria-hidden="true"></span>
+                <span class="aero-bubble aero-bubble-two" aria-hidden="true"></span>
+                <span class="aero-bubble aero-bubble-three" aria-hidden="true"></span>
+                <span class="aero-bubble aero-bubble-four" aria-hidden="true"></span>
+                <span class="aero-gloss" aria-hidden="true"></span>
+                <span class="aero-sheen" aria-hidden="true"></span>
+                <span class="aero-orb aero-orb-one" aria-hidden="true"></span>
+                <span class="aero-orb aero-orb-two" aria-hidden="true"></span>
+                <span class="aero-orb aero-orb-three" aria-hidden="true"></span>
+                <span class="aero-flower" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-two" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-three" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-four" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-five" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-six" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-seven" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-eight" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-nine" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-ten" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-eleven" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-twelve" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-thirteen" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-fourteen" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-fifteen" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-sixteen" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-seventeen" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-eighteen" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-nineteen" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-twenty" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-twenty-one" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-twenty-two" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-twenty-three" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-twenty-four" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-twenty-five" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-twenty-six" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-twenty-seven" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-twenty-eight" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-twenty-nine" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-thirty" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-thirty-one" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-thirty-two" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-thirty-three" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-thirty-four" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-thirty-five" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-thirty-six" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-thirty-seven" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-thirty-eight" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-thirty-nine" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-forty" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-forty-one" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-forty-two" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-forty-three" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-forty-four" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-forty-five" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-forty-six" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-forty-seven" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-forty-eight" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-forty-nine" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-fifty" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-fifty-one" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-fifty-two" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-fifty-three" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-fifty-four" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-fifty-five" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-fifty-six" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-fifty-seven" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-fifty-eight" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-fifty-nine" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-sixty" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-sixty-one" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-sixty-two" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-sixty-three" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-sixty-four" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-sixty-five" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-sixty-six" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-sixty-seven" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-sixty-eight" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-sixty-nine" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-seventy" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-seventy-one" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-seventy-two" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-seventy-three" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-seventy-four" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-seventy-five" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-seventy-six" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-seventy-seven" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-seventy-eight" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-seventy-nine" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-eighty" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-eighty-one" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-eighty-two" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-eighty-three" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-eighty-four" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-eighty-five" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-eighty-six" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-eighty-seven" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-eighty-eight" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-eighty-nine" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-ninety" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-ninety-one" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-ninety-two" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-ninety-three" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-ninety-four" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-ninety-five" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-ninety-six" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-ninety-seven" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-ninety-eight" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-ninety-nine" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-one" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-two" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-three" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-four" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-five" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-six" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-seven" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-eight" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-nine" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-ten" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-eleven" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-twelve" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-thirteen" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-fourteen" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-fifteen" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-sixteen" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-seventeen" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-eighteen" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-nineteen" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-twenty" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-twenty-one" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-twenty-two" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-twenty-three" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-twenty-four" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-twenty-five" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-twenty-six" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-twenty-seven" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-twenty-eight" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-twenty-nine" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-thirty" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-thirty-one" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-thirty-two" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-thirty-three" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-thirty-four" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-thirty-five" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-thirty-six" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-thirty-seven" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-thirty-eight" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-thirty-nine" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-forty" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-forty-one" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-forty-two" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-forty-three" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-forty-four" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-forty-five" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-forty-six" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-forty-seven" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-forty-eight" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-forty-nine" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-fifty" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-fifty-one" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-fifty-two" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-fifty-three" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-fifty-four" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-fifty-five" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-fifty-six" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-fifty-seven" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-fifty-eight" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-fifty-nine" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-sixty" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-sixty-one" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-sixty-two" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-sixty-three" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-sixty-four" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-sixty-five" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-sixty-six" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-sixty-seven" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-sixty-eight" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-sixty-nine" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-seventy" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-seventy-one" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-seventy-two" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-seventy-three" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-seventy-four" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-seventy-five" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-seventy-six" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-seventy-seven" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-seventy-eight" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-seventy-nine" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-eighty" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-eighty-one" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-eighty-two" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-eighty-three" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-eighty-four" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-eighty-five" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-eighty-six" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-eighty-seven" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-eighty-eight" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-eighty-nine" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-ninety" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-ninety-one" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-ninety-two" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-ninety-three" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-ninety-four" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-ninety-five" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-ninety-six" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-ninety-seven" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-ninety-eight" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-one-hundred-ninety-nine" aria-hidden="true"></span>
+                <span class="aero-spark aero-spark-two-hundred" aria-hidden="true"></span>
+                <div class="container-fluid">
+                    <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Cars4U</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                            aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                        <ul class="navbar-nav flex-grow-1">
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home 🏡</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy 🛡️</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="About">About ℹ️</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Car" asp-action="Index">Cars 🚗</a>
+                            </li>
+                            <li>
+                                <a class="nav-link text-dark" asp-area="" asp-controller="User" asp-action="Index">Users 👥</a>
+                            </li>
+                            <li>
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Town" asp-action="Index">Towns 🏙️</a>
+                            </li>
+                            @if (User.Identity != null && User.Identity.IsAuthenticated)
+                            {
+                                <li>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Car" asp-action="MyCars">My cars 👤🚗</a>
+                                </li>
+
+                                <li>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Favorites" asp-action="Index">Favorites ❤️</a>
+                                </li>
+                                @if (User.IsInRole(AdminDefaultRole))
+                                {
+                                    <li>
+                                        <a class="nav-link text-dark" asp-area="" asp-controller="Admin" asp-action="Index">Admin panel 🛠️</a>
+                                    </li>
+                                }
+                            }
+                        </ul>
+                        <partial name="_LoginPartial" />
+                    </div>
+                </div>
+            </nav>
+        </header>
+        <div class="container">
+            <main role="main" class="pb-3">
+                @RenderBody()
+            </main>
+        </div>
+
+        <footer class="border-top footer text-muted">
+            <div class="container">
+                &copy; 2026 @(DateTime.Now.Year > 2026 ? $"- {DateTime.Now.Year}" : null) - Cars4U - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            </div>
+        </footer>
+        <script src="~/lib/jquery/dist/jquery.min.js"></script>
+        <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="~/js/site.js" asp-append-version="true"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.min.js" integrity="sha512-lbwH47l/tPXJYG9AcFNoJaTMhGvYWhVM9YI43CT+uteTRRaiLCui8snIgyAN8XWgNjNhCqlAUdzZptso6OCoFQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        @await RenderSectionAsync("Scripts", required: false)
+    </body>
+</html>

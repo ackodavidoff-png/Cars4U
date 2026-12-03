@@ -41,7 +41,6 @@ else
                     <a class="btn btn-primary" asp-area="" asp-controller="Car" asp-action="Details" asp-route-id="@favorite.Car.Id">Details</a>
                 </th>
                 <th>
-                    @*<a class="btn btn-danger" asp-area="" asp-controller="Favorites" asp-action="Remove" asp-route-id="@favorite.CarId">Remove</a>*@
                     <form asp-controller="Favorites" asp-action="Remove" method="post">
                         <input type="hidden" name="carId" value="@favorite.CarId" />
                         <button type="submit" class="btn btn-danger">❤️Remove</button>

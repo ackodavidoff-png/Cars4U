@@ -7,6 +7,7 @@ using WebApplication1.Data.Models;
 using WebApplication1.Services.Core;
 using static WebApplication1.GCommon.ApplicationConstants;
 using static WebApplication1.GCommon.ErrorMessages;
+using static WebApplication1.GCommon.NotificationMessages;
 
 namespace WebApplication1.Controllers
 {
@@ -34,8 +35,10 @@ namespace WebApplication1.Controllers
             bool isCarAddedToFavorites = await favoriteService.AddToFavoritesAsync(GetUserId(), carId);
             if (!isCarAddedToFavorites)
             {
-                return BadRequest(BadRequestErrorMessage);
+                TempData[ErrorNotificationKey] = FavoriteAddFailed;
+                return RedirectToAction("Index", "Favorites");
             }
+            TempData[SuccessNotificationKey] = FavoriteAddedSuccessfully;
             return RedirectToAction("Index", "Favorites");
         }
         [Authorize]
@@ -45,8 +48,10 @@ namespace WebApplication1.Controllers
             bool isCarRemovedFromFavorites = await favoriteService.RemoveFromFavoritesAsync(GetUserId(), carId);
             if (!isCarRemovedFromFavorites)
             {
-                return BadRequest(BadRequestErrorMessage);
+                TempData[ErrorNotificationKey] = FavoriteRemoveFailed;
+                return RedirectToAction("Index", "Favorites");
             }
+            TempData[SuccessNotificationKey] = FavoriteRemovedSuccessfully;
             return RedirectToAction("Index", "Favorites");
         }
     }

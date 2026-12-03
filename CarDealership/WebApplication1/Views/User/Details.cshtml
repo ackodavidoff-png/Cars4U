@@ -7,9 +7,9 @@
 }
 <h1>@Model.FirstName @Model.LastName (@Model.Username)</h1>
 <h2>Contact information</h2>
-<p>Phone number: @Model.PhoneNumber</p>
 <p>Town: @Model.TownName</p>
-<p>@(Model.Email == null ? null : $"Email: {Model.Email}")</p>
+<p>Phone number: @Model.PhoneNumber</p>
+<p>Email: @Model.Email</p>
 <h2>Cars</h2>
 @if (Model.Cars.Any())
 {

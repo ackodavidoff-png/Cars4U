@@ -87,7 +87,8 @@ namespace WebApplication1.Controllers
             bool isCarCreated = await carService.CreateCarAsync(carModel, image, currentUserId);
             if (!isCarCreated)
             {
-                return BadRequest(BadRequestErrorMessage);
+                TempData[ErrorNotificationKey] = CarCreationFailed;
+                return RedirectToAction(nameof(Index));
             }
             TempData[SuccessNotificationKey] = CarCreatedSuccessfully;
             return RedirectToAction(nameof(Index));
@@ -165,8 +166,10 @@ namespace WebApplication1.Controllers
             bool isCarEdited = await carService.EditCarAsync(carModel, image, userId, carModel.Id);
             if (!isCarEdited)
             {
-                return BadRequest(BadRequestErrorMessage);
+                TempData[ErrorNotificationKey] = CarUpdateFailed;
+                return RedirectToAction(nameof(Details), new Car() { Id = carModel.Id });
             }
+            TempData[SuccessNotificationKey] = CarUpdatedSuccessfully;
             return RedirectToAction(nameof(Details), new Car() { Id = carModel.Id });
         }
         //delete Get page
@@ -206,8 +209,10 @@ namespace WebApplication1.Controllers
             bool isCarDeleted = await carService.DeleteCarAsync(id);
             if (!isCarDeleted)
             {
-                return BadRequest(BadRequestErrorMessage);
+                TempData[ErrorNotificationKey] = CarDeleteFailed;
+                return RedirectToAction(nameof(Index));
             }
+            TempData[SuccessNotificationKey] = CarDeletedSuccessfully;
             return RedirectToAction(nameof(Index));
         }
         //My cars page reference
