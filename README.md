@@ -24,6 +24,7 @@
 
 ---
 
+<a id="about-the-project"></a>
 ## 📖 About the Project
 
 Cars4U is a web-based application, built as part of the *ASP.NET Fundamentals* course, using the ASP.NET technology, MVC architecture and Entity Framework technology. Cars4U is a car selling platform, similar to a famous bulgarian car selling platform. In Cars4U users can be registered in the machine local SQL database server.  
@@ -31,6 +32,7 @@ Cars4U is a web-based application, built as part of the *ASP.NET Fundamentals* c
 
 ---
 
+<a id="technologies-used"></a>
 ## 🛠️ Technologies Used
 
 | Technology            | Version  | Purpose                          |
@@ -43,6 +45,8 @@ Cars4U is a web-based application, built as part of the *ASP.NET Fundamentals* c
 
 ---
 
+
+<a id="prerequisites"></a>
 ## ✅ Prerequisites
 
 Make sure you have the following installed before running the project:
@@ -54,6 +58,7 @@ Make sure you have the following installed before running the project:
 
 ---
 
+<a id="getting-started"></a>
 ## 🚀 Getting Started
 
 Follow these steps to get the project running locally.
@@ -74,7 +79,7 @@ dotnet restore
 ### 3. Apply database migrations
 
 ```bash
-dotnet ef database update
+dotnet ef database update --project/--startup-project
 ```
 
 ### 4. Run the application
@@ -83,76 +88,97 @@ dotnet ef database update
 dotnet run
 ```
 
-The app will be available at `https://localhost:5001` or `http://localhost:5000`.
+The app will be available at `https://localhost:5087` or `https://localhost:7083`.
 
 ---
 
+<a id="project-structure"></a>
 ## 📁 Project Structure
 
 ```
 WebApplication1/
 │
-├── Areas/                    # Code for Identity
-├── Controllers/              # MVC Controllers
-├── Properties/               # Json information about the project
-├── SQLQueries/               # Helpful SQL queries
-├── Views/                    # Razor Views (.cshtml)
-├── wwwroot/                  # Static files (CSS, JS, images)
-├── appsettings.json          # App configuration
-└── Program.cs                # App entry point and middleware setup
+├── Areas/                      # Code for Identity
+├── Controllers/                # MVC Controllers
+├── Properties/                 # Json information about the project
+├── SQLQueries/                 # Helpful SQL queries
+├── Views/                      # Razor Views (.cshtml)
+├── wwwroot/                    # Static files (CSS, JS, images)
+├── appsettings.json            # App configuration
+└── Program.cs                  # App entry point and middleware setup
 
 WebApplication1.Data
 |
 ├── Configuration/
 │   │
-│   ├── Favorites/            # Configuration for favorites in DbContext
-│   └── Towns/                # Configuration for towns in DbContext
-├── Migrations/               # Contains information about the migrations in DbContext
-└── ApplicationDbContext.cs   # Application Database context
+│   ├── Favorites/              # Configuration for favorites in DbContext
+│   └── Towns/                  # Configuration for towns in DbContext
+├── Migrations/                 # Contains information about the migrations in DbContext
+├── Repository/                 # Repositories for the application
+├── Seeding/
+│   │
+│   └── Utilities/
+│       │
+│       └── IdentitySeeder.cs   # Seeds information about the Admin account
+└── ApplicationDbContext.cs     # Application Database context
 
 WebApplication1.Data.Models/
 │
-├── Enums/                    # Contains enumerations in the Database
-├── ApplicationUser.cs        # Contains properties about the application user
-├── Car.cs                    # Contains properties about the car
-├── Favorite.cs               # Contains properties about the avorites
-└── Town.cs                   # Contains properties about the towns
+├── Enums/                      # Contains enumerations in the Database
+├── ApplicationUser.cs          # Contains properties about the application user
+├── Car.cs                      # Contains properties about the car
+├── Favorite.cs                 # Contains properties about the favorites
+└── Town.cs                     # Contains properties about the towns
 
 WebApplication1.GCommon/
 │
-├── ApplicationConstraints.cs # Constraints for the application
-├── EntityConstraints.cs      # Constraints for the entities in the database
-├── Error messages.cs         # Error messages for the application
-├── IdentityConstants.cs      # Constants for identity
-└── PaginatedList.cs          # An enumerable for paginations
+├── ApplicationConstraints.cs   # Constraints for the application
+├── EntityConstraints.cs        # Constraints for the entities in the database
+├── Error messages.cs           # Error messages for the application
+├── IdentityConstants.cs        # Constants for identity
+├── NotificationMessages.cs     # Notification messages
+└── PaginatedList.cs            # An enumerable for paginations
 
-WebApplication1.Services/     #Business logic / service layer
+WebApplication1.Services/       #Business logic / service layer
 │
-├── Core/                     # Interfaces for the services
-├── CarService.cs             # Car service
-└── FavoriteService.cs        # Favorites service
+├── Core/                       # Interfaces for the services
+├── CarService.cs               # Car service
+└── FavoriteService.cs          # Favorites service
 
-WebApplication1.ViewModels/   # ViewModels
+WebApplication1.Services.Data/  # DTOs for the applicatiion
+
+WebApplication1.Services.Tests/ #Tests for the services
+
+WebApplication1.ViewModels/     # ViewModels
 ```
 
 ---
 
+<a id="features"></a>
 ## ✨ Features
 
-- [ ] User registration and login (ASP.NET Identity)
-- [ ] Create car (Login required)
-- [ ] Preview car
-- [ ] Edit car (Login required)
-- [ ] Delete car (Login required)
-- [ ] RESTful API endpoints
-- [ ] Input validation (server-side & client-side)
-- [ ] Responsive UI with Bootstrap
+- [✅] User registration and login (ASP.NET Identity)
+- [✅] Create car (Login required)
+- [✅] Preview car
+- [✅] Edit car (Login required)
+- [✅] Delete car (Login required)
+- [✅] Input validation (server-side & client-side)
+- [✅] Responsive UI with Bootstrap
+- [✅] Browse cars by town
+- [✅] Add cars to favorites (Login required)  
+### ✨ New features
+- [✅] Admin panel (Only for admins)
+- [✅] Town Manager (Only for admins)
+- [✅] Car Manager (Only for admins)
+- [✅] User Manager (Only for admins)
+- [✅] User role manager (Only for admins)
+- [✅] Top 3 cars in the home page
 
 ---
 
+<a id="usage"></a>
 ## 💻 Usage
 
-Describe how to use the main features of the app after launching it. Add screenshots if possible.
 How to register  
 ![Register](docs/images/register_screenshot.png)
 ```
@@ -160,6 +186,11 @@ How to register
 2. Type your firstname, last name, username, town, password, then confirm your password.
 3. Click "Register".
 ```
+
+You can login with the Admin account  
+Admin account info  
+Username: `Admin`  
+Password: `123456admin`
 
 How to login  
 ![Login](docs/images/screenshot_login.png)
@@ -206,7 +237,7 @@ How to delete a car
 4. On the confirmation page click on "Yes"
 ```
 
-
+<a id="database-setup"></a>
 ## 🗄️ Database Setup
 
 The project uses **Entity Framework Core** with a Code-First approach.
@@ -228,6 +259,7 @@ dotnet ef database update
 
 ---
 
+<a id="configuration"></a>
 ## ⚙️ Configuration
 
 Key settings in `appsettings.json`:
@@ -249,6 +281,7 @@ Key settings in `appsettings.json`:
 
 **Important:** If the default connection string does not work, go to the `appsettings.json` and change the server name to your local database SQL server.
 
+<a id="contributing"></a>
 ## 🤝 Contributing
 
 Contributions are welcome! To contribute:
@@ -261,15 +294,17 @@ Contributions are welcome! To contribute:
 
 ---
 
+<a id="license"></a>
 ## 📄 License
 
 This project is licensed under the **MIT License**.
 
 ---
 
+<a id="contact"></a>
 ## 📬 Contact
 
-**Your Name** – [ackodavidoff-png]((https://github.com/ackodavidoff-png/)
+**Your Name** – [ackodavidoff-png](https://github.com/ackodavidoff-png/Cars4U)
 
 Project Link: [https://github.com/ackodavidoff-png/Cars4U](https://github.com/ackodavidoff-png/Cars4U)
 
