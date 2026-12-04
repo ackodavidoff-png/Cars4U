@@ -1,17 +1,36 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
+using WebApplication1.Data;
 using WebApplication1.Data.Models;
+using static WebApplication1.GCommon.ApplicationConstants;
 using WebApplication1.ViewModels;
+using WebApplication1.ViewModels.HomePageViewModels;
 
 namespace WebApplication1.Controllers
 {
     public class HomeController : Controller
     {
-
+        private readonly ApplicationDbContext context;
+        public HomeController(ApplicationDbContext context)
+        {
+            this.context = context;
+        }
         public IActionResult Index()
         {
-            return View();
+            IEnumerable<Top3CarsViewModel> top3Cars = context.Cars
+                .Select(c => new Top3CarsViewModel
+                {
+                    Id = c.Id,
+                    Image = c.Image,
+                    Brand = c.Brand,
+                    Model = c.Model,
+                    Price = c.Price,
+                    FavoriteCount = context.Favorites.Count(f => f.CarId == c.Id)
+                })
+                .Take(TopEntitiesCount)
+                .OrderByDescending(c => c.FavoriteCount);
+            return View(top3Cars);
         }
 
         public IActionResult Privacy()

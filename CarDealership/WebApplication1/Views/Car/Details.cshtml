@@ -27,13 +27,13 @@
 {
     <form asp-controller="Favorites" asp-action="Remove" method="post">
         <input type="hidden" name="carId" value="@Model.Car.Id" />
-        <button type="submit" class="btn btn-danger">❤️Remove</button>
+        <button type="submit" class="btn btn-danger">❤️Remove (@Model.FavoriteCount)</button>
     </form>
 }
 else
 {
     <form asp-controller="Favorites" asp-action="Add" method="post">
         <input type="hidden" name="carId" value="@Model.Car.Id" />
-        <button type="submit" class="btn btn-primary">❤️Add</button>
+        <button type="submit" class="btn btn-primary">❤️Add (@Model.FavoriteCount)</button>
     </form>
 }

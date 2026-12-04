@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WebApplication1.ViewModels")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ce93b8bac4b7f23ff95ef55901649042411a57f7")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8555b3aba031a383986cfb487a69dc24b17373b8")]
 [assembly: System.Reflection.AssemblyProductAttribute("WebApplication1.ViewModels")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WebApplication1.ViewModels")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

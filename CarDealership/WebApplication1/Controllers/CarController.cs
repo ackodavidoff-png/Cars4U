@@ -60,6 +60,7 @@ namespace WebApplication1.Controllers
             {
                 Car = car,
                 IsFavorite = isFavorite,
+                FavoriteCount = await context.Favorites.CountAsync(f => f.CarId == id)
             };
             return View(viewModel);
         }
