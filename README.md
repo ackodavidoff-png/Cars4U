@@ -237,6 +237,54 @@ How to delete a car
 4. On the confirmation page click on "Yes"
 ```
 
+How to delete town (Only for admins)  
+```
+1. Make sure you are logged in with the built-in Admin account or any other account with an Admin role.
+2. Go to Town manager in the Admin panel.
+3. Go to the town you want to delete.
+4. Make sure there are no users registered in this town, otherwise the system won't let you delete it.
+5. Click "Delete".
+6. On the confirmation page click "Yes".
+```
+
+How to Edit town name (Only for admins)
+```
+1. Make sure you are logged in with the built-in Admin account or any other account with an Admin role.
+2. Go to Town manager in the Admin panel.
+3. Go to the town you want to edit its name.
+4. Write down the new name of the town.
+5. Click "Edit".
+```
+
+How to Delete user's car (Only for admins)
+```
+1. Make sure you are logged in with the built-in Admin account or any other account with an Admin role.
+2. Go to Car manager in the Admin panel.
+3. Go to the car you want to delete.
+4. Click "Delete".
+5. On the confirmation page click "Yes".
+```
+
+How to Delete user (Only for admins)
+```
+1. Make sure you are logged in with the built-in Admin account or any other account with an Admin role.
+2. Go to User manager in the Admin panel.
+3. Go to the user you want to delete.
+4. Click "Delete".
+5. On the confirmation page click "Yes".
+```
+
+How to assign/remove user's role
+```
+1. Make sure you are logged in with the built-in Admin account or any other account with an Admin role.
+2. Go to User role changer in the Admin panel.
+3. Go to the user you want to assign/remove a role.
+4. In the dropdown select the role you want to assign/remove.
+5. Click "Assign" or "Remove".
+```
+
+**Important** You can not delete the default Admin user or changing its role.
+
 <a id="database-setup"></a>
 ## 🗄️ Database Setup
 
@@ -304,7 +352,7 @@ This project is licensed under the **MIT License**.
 <a id="contact"></a>
 ## 📬 Contact
 
-**Your Name** – [ackodavidoff-png](https://github.com/ackodavidoff-png/Cars4U)
+[ackodavidoff-png](https://github.com/ackodavidoff-png/Cars4U)
 
 Project Link: [https://github.com/ackodavidoff-png/Cars4U](https://github.com/ackodavidoff-png/Cars4U)
 
