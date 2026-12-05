@@ -22,7 +22,7 @@ namespace WebApplication1.Controllers
         }
         public IActionResult Index()
         {
-            IEnumerable<GetTop3CarsResponseModel> responseModel = homeService.GetTop3CarsAsync();
+            IEnumerable<GetTop3CarsResponseModel> responseModel = homeService.GetTop3Cars();
             IEnumerable<Top3CarsViewModel> viewModel = responseModel
                 .Select(c => new Top3CarsViewModel
                 {

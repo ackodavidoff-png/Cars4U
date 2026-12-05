@@ -8,6 +8,6 @@ namespace WebApplication1.Services.Core
 {
     public interface IHomeService
     {
-        IEnumerable<GetTop3CarsResponseModel> GetTop3CarsAsync();
+        IEnumerable<GetTop3CarsResponseModel> GetTop3Cars();
     }
 }

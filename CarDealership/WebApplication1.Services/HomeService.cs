@@ -19,7 +19,7 @@ namespace WebApplication1.Services
             this.carRepository = carRepository;
             this.favoriteRepository = favoriteRepository;
         }
-        public IEnumerable<GetTop3CarsResponseModel> GetTop3CarsAsync()
+        public IEnumerable<GetTop3CarsResponseModel> GetTop3Cars()
         {
             IEnumerable<GetTop3CarsResponseModel> top3Cars = carRepository.GetAllAsNoTracking()
                 .Select(c => new GetTop3CarsResponseModel
