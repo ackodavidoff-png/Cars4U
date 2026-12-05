@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Web.Providers.Entities;
 using WebApplication1.Data.Models;
 using WebApplication1.Data.Repository;
 using WebApplication1.Data.Repository.Contracts;
@@ -120,6 +121,10 @@ namespace WebApplication1.Controllers
         {
             ApplicationUser? user = await adminService.GetUserByIdAsync(id);
             if (user == null)
+            {
+                return BadRequest();
+            }
+            if (user.UserName == "Admin")
             {
                 return BadRequest();
             }

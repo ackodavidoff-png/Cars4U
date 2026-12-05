@@ -1,4 +1,5 @@
 ﻿@using WebApplication1.ViewModels.AdminPanelViewModels
+@using static WebApplication1.GCommon.ApplicationConstants
 @model IEnumerable<UserRoleManagerViewModel>
 @{
     ViewBag.Title = "Role changer (Only for admins)";
@@ -32,6 +33,8 @@
         <tbody>
             @foreach (UserRoleManagerViewModel user in Model)
             {
+                bool isDefaultAdminAccount = user.UserName == "Admin";
+                string disabledAttribute = isDefaultAdminAccount ? "disabled" : "";
                 <tr>
                     <th>@user.Id</th>
                     <th>@user.FirstName @user.LastName</th>
@@ -45,19 +48,26 @@
                         <th>This user has no roles</th>
                     }
                     <th>
-                        <select id="roleDropdown-@user.Id" class="form-select form-select-sm w-auto me-2">
+                        @if (isDefaultAdminAccount)
+                        {
+                            <span class="text-danger">You can not change roles for this user</span>
+                        }
+                        else
+                        {
+                            <select id="roleDropdown-@user.Id" class="form-select form-select-sm w-auto me-2">
                             @foreach (string role in applicationRoles)
                             {
                                 <option value="@role" selected="@(user.Roles.Contains(role) ? "selected" : null)">@role</option>
                             }
-                        </select>
+                        </select>                            
+                        }
                     </th>
                     <th>
                         <form method="post" asp-action="AssignRole" asp-controller="Admin" asp-area="" class="d-inline">
                             @Html.AntiForgeryToken()
                             <input type="hidden" name="userId" value="@user.Id" />
                             <input type="hidden" name="roleName" id="assignRoleInput-@user.Id" />
-                            <button type="submit" class="btn btn-primary" onclick="setRoleValue('@user.Id', 'assignRoleInput')">Assign</button>
+                            <button type="submit" class="btn btn-primary" onclick="setRoleValue('@user.Id', 'assignRoleInput')" @disabledAttribute>Assign</button>
                         </form>
                     </th>
                     <th>
@@ -65,7 +75,7 @@
                             @Html.AntiForgeryToken()
                             <input type="hidden" name="userId" value="@user.Id" />
                             <input type="hidden" name="roleName" id="removeRoleInput-@user.Id" />
-                            <button type="submit" class="btn btn-warning" onclick="setRoleValue('@user.Id', 'removeRoleInput')">Remove</button>
+                            <button type="submit" class="btn btn-warning" onclick="setRoleValue('@user.Id', 'removeRoleInput')" @disabledAttribute>Remove</button>
                         </form>
                     </th>
                 </tr>
