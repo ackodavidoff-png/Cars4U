@@ -10,39 +10,47 @@
     <p>Here are the best cars for you!</p>
 </div>
 <h1>Top 3 Cars</h1>
-<table class="table table-striped">
-    <thead>
-        <tr>
-            <th>Image</th>
-            <th>Brand</th>
-            <th>Model</th>
-            <th>Price</th>
-            <th>Favorite Count</th>
-            <th>Details</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (Top3CarsViewModel car in Model)
-        {
+@if (Model.Any())
+{
+    <table class="table table-striped">
+        <thead>
             <tr>
-                <td>
-                    @if (car.Image == null)
-                    {
-                        <img src="/NoPhoto.png" alt="" style="width: 120px; height: 80px; object-fit: cover;" />
-                    }
-                    else
-                    {
-                        <img src="@Url.Action("Image", "Car", new { id = car.Id })" alt="No photo" style="width: 120px; height: 80px; object-fit: cover;" />
-                    }
-                </td>
-                <th>@car.Brand</th>
-                <th>@car.Model</th>
-                <th>@car.Price.ToString(PriceFormat, System.Globalization.CultureInfo.InvariantCulture).Replace(",", " ") €</th>
-                <th>@car.FavoriteCount</th>
-                <th>
-                    <a class="btn btn-primary" asp-area="" asp-controller="Car" asp-action="Details" asp-route-id="@car.Id">Details</a>
-                </th>
+                <th>Image</th>
+                <th>Brand</th>
+                <th>Model</th>
+                <th>Price</th>
+                <th>Favorite Count</th>
+                <th>Details</th>
             </tr>
-        }
-    </tbody>
-</table>
+        </thead>
+        <tbody>
+            @foreach (Top3CarsViewModel car in Model)
+            {
+                <tr>
+                    <td>
+                        @if (car.Image == null)
+                        {
+                            <img src="/NoPhoto.png" alt="" style="width: 120px; height: 80px; object-fit: cover;" />
+                        }
+                        else
+                        {
+                            <img src="@Url.Action("Image", "Car", new { id = car.Id })" alt="No photo" style="width: 120px; height: 80px; object-fit: cover;" />
+                        }
+                    </td>
+                    <th>@car.Brand</th>
+                    <th>@car.Model</th>
+                    <th>@car.Price.ToString(PriceFormat, System.Globalization.CultureInfo.InvariantCulture).Replace(",", " ") €</th>
+                    <th>@car.FavoriteCount</th>
+                    <th>
+                        <a class="btn btn-primary" asp-area="" asp-controller="Car" asp-action="Details" asp-route-id="@car.Id">Details</a>
+                    </th>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>There are no cars in Cars4U yet. You can be the first to add one!</p>
+    <a class="btn btn-success" asp-area="" asp-controller="Car" asp-action="Create">Add Car</a>
+}

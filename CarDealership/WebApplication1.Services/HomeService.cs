@@ -27,8 +27,8 @@ namespace WebApplication1.Services
                     Car = c,
                     FavoriteCount = favoriteRepository.GetAllAsNoTracking().Count(f => f.CarId == c.Id)
                 })
-                .Take(TopEntitiesCount)
-                .OrderByDescending(c => c.FavoriteCount);
+                .OrderByDescending(c => c.FavoriteCount)
+                .Take(TopEntitiesCount);
             return top3Cars;
         }
     }
