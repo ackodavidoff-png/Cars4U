@@ -6,31 +6,34 @@ using WebApplication1.Data.Models;
 using static WebApplication1.GCommon.ApplicationConstants;
 using WebApplication1.ViewModels;
 using WebApplication1.ViewModels.HomePageViewModels;
+using WebApplication1.Services.Data.HomePage.Response;
+using WebApplication1.Services.Core;
 
 namespace WebApplication1.Controllers
 {
     public class HomeController : Controller
     {
         private readonly ApplicationDbContext context;
-        public HomeController(ApplicationDbContext context)
+        private readonly IHomeService homeService;
+        public HomeController(ApplicationDbContext context, IHomeService homeService)
         {
             this.context = context;
+            this.homeService = homeService;
         }
         public IActionResult Index()
         {
-            IEnumerable<Top3CarsViewModel> top3Cars = context.Cars
+            IEnumerable<GetTop3CarsResponseModel> responseModel = homeService.GetTop3CarsAsync();
+            IEnumerable<Top3CarsViewModel> viewModel = responseModel
                 .Select(c => new Top3CarsViewModel
                 {
-                    Id = c.Id,
-                    Image = c.Image,
-                    Brand = c.Brand,
-                    Model = c.Model,
-                    Price = c.Price,
-                    FavoriteCount = context.Favorites.Count(f => f.CarId == c.Id)
-                })
-                .Take(TopEntitiesCount)
-                .OrderByDescending(c => c.FavoriteCount);
-            return View(top3Cars);
+                    Id = c.Car.Id,
+                    Image = c.Car.Image,
+                    Brand = c.Car.Brand,
+                    Model = c.Car.Model,
+                    Price = c.Car.Price,
+                    FavoriteCount = c.FavoriteCount
+                });
+            return View(viewModel);
         }
 
         public IActionResult Privacy()

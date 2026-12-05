@@ -50,6 +50,7 @@ namespace WebApplication1
             builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddScoped<ITownService, TownService>();
             builder.Services.AddScoped<IAdminService, AdminService>();
+            builder.Services.AddScoped<IHomeService, HomeService>();
 
             //repositories
             builder.Services.AddScoped<ICarRepository, CarRepository>();
