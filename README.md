@@ -262,7 +262,7 @@ How to Edit town name (Only for admins)
 5. Click "Edit".
 ```
 
-![CarManager](docs/image/admin_panel_car_manager.png)
+![CarManager](docs/images/admin_panel_car_manager.png)
 
 How to Delete user's car (Only for admins)
 ```
