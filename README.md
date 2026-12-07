@@ -1,4 +1,4 @@
-# 🚀 Cars4U
+# 🚗 Cars4U
 
 
 ![.NET Version](https://img.shields.io/badge/.NET-10.0-purple)
@@ -167,6 +167,7 @@ WebApplication1.ViewModels/     # ViewModels
 - [✅] Browse cars by town
 - [✅] Add cars to favorites (Login required)  
 ### ✨ New features
+- [✅] New design
 - [✅] Admin panel (Only for admins)
 - [✅] Town Manager (Only for admins)
 - [✅] Car Manager (Only for admins)
@@ -237,6 +238,11 @@ How to delete a car
 4. On the confirmation page click on "Yes"
 ```
 
+The Admin panel should look something like this  
+![AdminPanel](docs/images/admin_panel_screenshot.png)
+
+![TownManager](docs/images/admin_panel_town_manager.png)
+
 How to delete town (Only for admins)  
 ```
 1. Make sure you are logged in with the built-in Admin account or any other account with an Admin role.
@@ -256,6 +262,8 @@ How to Edit town name (Only for admins)
 5. Click "Edit".
 ```
 
+![CarManager](docs/image/admin_panel_car_manager.png)
+
 How to Delete user's car (Only for admins)
 ```
 1. Make sure you are logged in with the built-in Admin account or any other account with an Admin role.
@@ -265,6 +273,8 @@ How to Delete user's car (Only for admins)
 5. On the confirmation page click "Yes".
 ```
 
+![UserManager](docs/images/admin_panel_user_manager.png)
+
 How to Delete user (Only for admins)
 ```
 1. Make sure you are logged in with the built-in Admin account or any other account with an Admin role.
@@ -273,6 +283,8 @@ How to Delete user (Only for admins)
 4. Click "Delete".
 5. On the confirmation page click "Yes".
 ```
+
+![UserRoleManager](docs/images/admin_panel_user_role_manager.png)
 
 How to assign/remove user's role
 ```
