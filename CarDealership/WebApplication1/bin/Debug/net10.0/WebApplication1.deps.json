@@ -8,12 +8,13 @@
     ".NETCoreApp,Version=v10.0": {
       "WebApplication1/1.0.0": {
         "dependencies": {
+          "EntityFramework": "6.5.2",
           "Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore": "10.0.13",
           "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "10.0.13",
           "Microsoft.AspNetCore.Identity.UI": "10.0.13",
+          "Microsoft.EntityFrameworkCore": "10.0.13",
           "Microsoft.EntityFrameworkCore.Design": "10.0.13",
           "Microsoft.EntityFrameworkCore.SqlServer": "10.0.13",
-          "Microsoft.EntityFrameworkCore.Sqlite": "10.0.13",
           "Microsoft.VisualStudio.Web.CodeGeneration.Design": "10.0.2",
           "NuGet.Packaging": "7.9.0",
           "NuGet.Protocol": "7.9.0",
@@ -53,15 +54,20 @@
           }
         }
       },
-      "EntityFramework/6.0.0": {
+      "EntityFramework/6.5.2": {
+        "dependencies": {
+          "System.CodeDom": "6.0.0",
+          "System.Configuration.ConfigurationManager": "9.0.11",
+          "System.Data.SqlClient": "4.8.6"
+        },
         "runtime": {
-          "lib/net45/EntityFramework.SqlServer.dll": {
+          "lib/netstandard2.1/EntityFramework.SqlServer.dll": {
             "assemblyVersion": "6.0.0.0",
-            "fileVersion": "6.0.20911.0"
+            "fileVersion": "6.500.226.22002"
           },
-          "lib/net45/EntityFramework.dll": {
+          "lib/netstandard2.1/EntityFramework.dll": {
             "assemblyVersion": "6.0.0.0",
-            "fileVersion": "6.0.20911.0"
+            "fileVersion": "6.500.226.22002"
           }
         }
       },
@@ -607,7 +613,7 @@
       },
       "Microsoft.AspNet.Providers.Core/2.0.0": {
         "dependencies": {
-          "EntityFramework": "6.0.0"
+          "EntityFramework": "6.5.2"
         },
         "runtime": {
           "lib/net40/System.Web.Providers.dll": {
@@ -1248,17 +1254,6 @@
           }
         }
       },
-      "Microsoft.Data.Sqlite.Core/10.0.13": {
-        "dependencies": {
-          "SQLitePCLRaw.core": "2.1.13"
-        },
-        "runtime": {
-          "lib/net8.0/Microsoft.Data.Sqlite.dll": {
-            "assemblyVersion": "10.0.13.0",
-            "fileVersion": "10.0.1326.50504"
-          }
-        }
-      },
       "Microsoft.DiaSymReader/2.0.0": {
         "runtime": {
           "lib/netstandard2.0/Microsoft.DiaSymReader.dll": {
@@ -1334,28 +1329,6 @@
         },
         "runtime": {
           "lib/net10.0/Microsoft.EntityFrameworkCore.Relational.dll": {
-            "assemblyVersion": "10.0.13.0",
-            "fileVersion": "10.0.1326.50504"
-          }
-        }
-      },
-      "Microsoft.EntityFrameworkCore.Sqlite/10.0.13": {
-        "dependencies": {
-          "Microsoft.EntityFrameworkCore.Sqlite.Core": "10.0.13",
-          "Microsoft.Extensions.DependencyModel": "10.0.13",
-          "SQLitePCLRaw.bundle_e_sqlite3": "2.1.13",
-          "SQLitePCLRaw.core": "2.1.13"
-        }
-      },
-      "Microsoft.EntityFrameworkCore.Sqlite.Core/10.0.13": {
-        "dependencies": {
-          "Microsoft.Data.Sqlite.Core": "10.0.13",
-          "Microsoft.EntityFrameworkCore.Relational": "10.0.13",
-          "Microsoft.Extensions.DependencyModel": "10.0.13",
-          "SQLitePCLRaw.core": "2.1.13"
-        },
-        "runtime": {
-          "lib/net10.0/Microsoft.EntityFrameworkCore.Sqlite.dll": {
             "assemblyVersion": "10.0.13.0",
             "fileVersion": "10.0.1326.50504"
           }
@@ -1864,23 +1837,37 @@
           }
         }
       },
-      "SQLitePCLRaw.bundle_e_sqlite3/2.1.13": {
+      "runtime.native.System.Data.SqlClient.sni/4.7.0": {
         "dependencies": {
-          "SQLitePCLRaw.lib.e_sqlite3": "3.53.3",
-          "SQLitePCLRaw.provider.e_sqlite3": "2.1.13"
-        },
-        "runtime": {
-          "lib/netstandard2.0/SQLitePCLRaw.batteries_v2.dll": {
-            "assemblyVersion": "2.1.13.3146",
-            "fileVersion": "2.1.13.3146"
+          "runtime.win-arm64.runtime.native.System.Data.SqlClient.sni": "4.4.0",
+          "runtime.win-x64.runtime.native.System.Data.SqlClient.sni": "4.4.0",
+          "runtime.win-x86.runtime.native.System.Data.SqlClient.sni": "4.4.0"
+        }
+      },
+      "runtime.win-arm64.runtime.native.System.Data.SqlClient.sni/4.4.0": {
+        "runtimeTargets": {
+          "runtimes/win-arm64/native/sni.dll": {
+            "rid": "win-arm64",
+            "assetType": "native",
+            "fileVersion": "4.6.25512.1"
           }
         }
       },
-      "SQLitePCLRaw.core/2.1.13": {
-        "runtime": {
-          "lib/netstandard2.0/SQLitePCLRaw.core.dll": {
-            "assemblyVersion": "2.1.13.3146",
-            "fileVersion": "2.1.13.3146"
+      "runtime.win-x64.runtime.native.System.Data.SqlClient.sni/4.4.0": {
+        "runtimeTargets": {
+          "runtimes/win-x64/native/sni.dll": {
+            "rid": "win-x64",
+            "assetType": "native",
+            "fileVersion": "4.6.25512.1"
+          }
+        }
+      },
+      "runtime.win-x86.runtime.native.System.Data.SqlClient.sni/4.4.0": {
+        "runtimeTargets": {
+          "runtimes/win-x86/native/sni.dll": {
+            "rid": "win-x86",
+            "assetType": "native",
+            "fileVersion": "4.6.25512.1"
           }
         }
       },
@@ -2108,17 +2095,6 @@
           }
         }
       },
-      "SQLitePCLRaw.provider.e_sqlite3/2.1.13": {
-        "dependencies": {
-          "SQLitePCLRaw.core": "2.1.13"
-        },
-        "runtime": {
-          "lib/net6.0/SQLitePCLRaw.provider.e_sqlite3.dll": {
-            "assemblyVersion": "2.1.13.3146",
-            "fileVersion": "2.1.13.3146"
-          }
-        }
-      },
       "System.ClientModel/1.8.0": {
         "dependencies": {
           "System.Memory.Data": "8.0.1"
@@ -2206,6 +2182,31 @@
           "lib/net9.0/System.Configuration.ConfigurationManager.dll": {
             "assemblyVersion": "9.0.0.0",
             "fileVersion": "9.0.1125.51716"
+          }
+        }
+      },
+      "System.Data.SqlClient/4.8.6": {
+        "dependencies": {
+          "runtime.native.System.Data.SqlClient.sni": "4.7.0"
+        },
+        "runtime": {
+          "lib/netcoreapp2.1/System.Data.SqlClient.dll": {
+            "assemblyVersion": "4.6.1.6",
+            "fileVersion": "4.700.23.52603"
+          }
+        },
+        "runtimeTargets": {
+          "runtimes/unix/lib/netcoreapp2.1/System.Data.SqlClient.dll": {
+            "rid": "unix",
+            "assetType": "runtime",
+            "assemblyVersion": "4.6.1.6",
+            "fileVersion": "4.700.23.52603"
+          },
+          "runtimes/win/lib/netcoreapp2.1/System.Data.SqlClient.dll": {
+            "rid": "win",
+            "assetType": "runtime",
+            "assemblyVersion": "4.6.1.6",
+            "fileVersion": "4.700.23.52603"
           }
         }
       },
@@ -2344,12 +2345,12 @@
       "path": "azure.identity/1.17.1",
       "hashPath": "azure.identity.1.17.1.nupkg.sha512"
     },
-    "EntityFramework/6.0.0": {
+    "EntityFramework/6.5.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-y6lX/VMghGBV6TvgQS4Q2WK6kAcOoyD+TQxObN9utd0JsMMdMxyqARxKbvgi7KEIbQ8osZ4ZvImaly7l3NDFDw==",
-      "path": "entityframework/6.0.0",
-      "hashPath": "entityframework.6.0.0.nupkg.sha512"
+      "sha512": "sha512-8iOcnaKcgkWh35s8EhknnENNwwqvrBJ7jeNbQITbGo1mIeIOhGPfVdNOXZ3Y496T6e6wfXvz0WeXlgMdcgVYSA==",
+      "path": "entityframework/6.5.2",
+      "hashPath": "entityframework.6.5.2.nupkg.sha512"
     },
     "Humanizer/2.14.1": {
       "type": "package",
@@ -2841,13 +2842,6 @@
       "path": "microsoft.data.sqlclient.sni.runtime/6.0.3",
       "hashPath": "microsoft.data.sqlclient.sni.runtime.6.0.3.nupkg.sha512"
     },
-    "Microsoft.Data.Sqlite.Core/10.0.13": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-Gge8XsSCOwcbkbdmt2UDAe6kIv9Q0vA6yb3wsTStjjexaMFLTWfc/1gH4kbhJ+zWiXRTRA4lG2sOQNVfir204w==",
-      "path": "microsoft.data.sqlite.core/10.0.13",
-      "hashPath": "microsoft.data.sqlite.core.10.0.13.nupkg.sha512"
-    },
     "Microsoft.DiaSymReader/2.0.0": {
       "type": "package",
       "serviceable": true,
@@ -2889,20 +2883,6 @@
       "sha512": "sha512-QU/sbTtDR5wVAJRVecC1GwM7mwH8bvKOZNm+lulzMr5rhjdb8DDEFIqqdhF08JIo51DPv5uQdZ1nXoZsD5pTag==",
       "path": "microsoft.entityframeworkcore.relational/10.0.13",
       "hashPath": "microsoft.entityframeworkcore.relational.10.0.13.nupkg.sha512"
-    },
-    "Microsoft.EntityFrameworkCore.Sqlite/10.0.13": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-CqPgFVpKjdNjPHO1fqK5Uw/h7RfY6LyjPko9cLiXTBkxUhjO0Bt48tnF/ddw5PL2k5JaR8myDcyogcONY7juLg==",
-      "path": "microsoft.entityframeworkcore.sqlite/10.0.13",
-      "hashPath": "microsoft.entityframeworkcore.sqlite.10.0.13.nupkg.sha512"
-    },
-    "Microsoft.EntityFrameworkCore.Sqlite.Core/10.0.13": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-zXJAJOS34unH9sWP6ywyUmaZ/yeHy0/CljvdsHvzhN/rXHRBXsPRYymTU65my0rGoa60mh7HUXVPEGOxfsiWSg==",
-      "path": "microsoft.entityframeworkcore.sqlite.core/10.0.13",
-      "hashPath": "microsoft.entityframeworkcore.sqlite.core.10.0.13.nupkg.sha512"
     },
     "Microsoft.EntityFrameworkCore.SqlServer/10.0.13": {
       "type": "package",
@@ -3135,19 +3115,33 @@
       "path": "nuget.versioning/7.9.0",
       "hashPath": "nuget.versioning.7.9.0.nupkg.sha512"
     },
-    "SQLitePCLRaw.bundle_e_sqlite3/2.1.13": {
+    "runtime.native.System.Data.SqlClient.sni/4.7.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-NlDixlC7uHmo+ojXRgkNvN0tQtVGpLDZ3x2OpgNj+G07VHh5cXSszFDrAiC4BpUiPwkcaeuQkMV9WQ123xVtmQ==",
-      "path": "sqlitepclraw.bundle_e_sqlite3/2.1.13",
-      "hashPath": "sqlitepclraw.bundle_e_sqlite3.2.1.13.nupkg.sha512"
+      "sha512": "sha512-9kyFSIdN3T0qjDQ2R0HRXYIhS3l5psBzQi6qqhdLz+SzFyEy4sVxNOke+yyYv8Cu8rPER12c3RDjLT8wF3WBYQ==",
+      "path": "runtime.native.system.data.sqlclient.sni/4.7.0",
+      "hashPath": "runtime.native.system.data.sqlclient.sni.4.7.0.nupkg.sha512"
     },
-    "SQLitePCLRaw.core/2.1.13": {
+    "runtime.win-arm64.runtime.native.System.Data.SqlClient.sni/4.4.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-2joofoinuHBFs0nMX3nKuXgxpXryRkCOdM2Ua6HBqQLLy6IW+5f28ZI+HAvMyF8vG7XfNz/lwfBfE6V4juru8Q==",
-      "path": "sqlitepclraw.core/2.1.13",
-      "hashPath": "sqlitepclraw.core.2.1.13.nupkg.sha512"
+      "sha512": "sha512-LbrynESTp3bm5O/+jGL8v0Qg5SJlTV08lpIpFesXjF6uGNMWqFnUQbYBJwZTeua6E/Y7FIM1C54Ey1btLWupdg==",
+      "path": "runtime.win-arm64.runtime.native.system.data.sqlclient.sni/4.4.0",
+      "hashPath": "runtime.win-arm64.runtime.native.system.data.sqlclient.sni.4.4.0.nupkg.sha512"
+    },
+    "runtime.win-x64.runtime.native.System.Data.SqlClient.sni/4.4.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-38ugOfkYJqJoX9g6EYRlZB5U2ZJH51UP8ptxZgdpS07FgOEToV+lS11ouNK2PM12Pr6X/PpT5jK82G3DwH/SxQ==",
+      "path": "runtime.win-x64.runtime.native.system.data.sqlclient.sni/4.4.0",
+      "hashPath": "runtime.win-x64.runtime.native.system.data.sqlclient.sni.4.4.0.nupkg.sha512"
+    },
+    "runtime.win-x86.runtime.native.System.Data.SqlClient.sni/4.4.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-YhEdSQUsTx+C8m8Bw7ar5/VesXvCFMItyZF7G1AUY+OM0VPZUOeAVpJ4Wl6fydBGUYZxojTDR3I6Bj/+BPkJNA==",
+      "path": "runtime.win-x86.runtime.native.system.data.sqlclient.sni/4.4.0",
+      "hashPath": "runtime.win-x86.runtime.native.system.data.sqlclient.sni.4.4.0.nupkg.sha512"
     },
     "SQLitePCLRaw.lib.e_sqlite3/3.53.3": {
       "type": "package",
@@ -3155,13 +3149,6 @@
       "sha512": "sha512-ZXiSbBkrlw2Of/dBqny/qtQol7dlThrUD8zH/jkQicCFm2yn2BbhKsQW0+YHAzhANWz4ZJCz7gvo88BwluVhkA==",
       "path": "sqlitepclraw.lib.e_sqlite3/3.53.3",
       "hashPath": "sqlitepclraw.lib.e_sqlite3.3.53.3.nupkg.sha512"
-    },
-    "SQLitePCLRaw.provider.e_sqlite3/2.1.13": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-ZU60dSqoSNRe49KcQDUmOVgdRtjITOssVXFtiISs+zJXDI4D2Sndwpn2NOtzDQNPu0ZAvpoLPQ+GLKv6iEZn8Q==",
-      "path": "sqlitepclraw.provider.e_sqlite3/2.1.13",
-      "hashPath": "sqlitepclraw.provider.e_sqlite3.2.1.13.nupkg.sha512"
     },
     "System.ClientModel/1.8.0": {
       "type": "package",
@@ -3225,6 +3212,13 @@
       "sha512": "sha512-vPinosRgEk1CGjohbv0pDuz6gPprkWo5xvBTjOJjks5JOgOEWvPndq5NngGxiTcBcy1+k9GwzZ1c3Bp2fU5ezw==",
       "path": "system.configuration.configurationmanager/9.0.11",
       "hashPath": "system.configuration.configurationmanager.9.0.11.nupkg.sha512"
+    },
+    "System.Data.SqlClient/4.8.6": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-2Ij/LCaTQRyAi5lAv7UUTV9R2FobC8xN9mE0fXBZohum/xLl8IZVmE98Rq5ugQHjCgTBRKqpXRb4ORulRdA6Ig==",
+      "path": "system.data.sqlclient/4.8.6",
+      "hashPath": "system.data.sqlclient.4.8.6.nupkg.sha512"
     },
     "System.IdentityModel.Tokens.Jwt/7.7.1": {
       "type": "package",

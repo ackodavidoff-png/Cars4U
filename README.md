@@ -79,13 +79,15 @@ dotnet restore
 ### 3. Apply database migrations
 
 ```bash
-dotnet ef database update --project/--startup-project
+cd WebApplication1
+dotnet ef database update --project WebApplication1.Data --startup-project WebApplication1
 ```
 
 ### 4. Run the application
 
 ```bash
 dotnet run
+dotnet ef database update --project WebApplication1.Data --startup-project WebApplication1
 ```
 
 The app will be available at `https://localhost:5087` or `https://localhost:7083`.
