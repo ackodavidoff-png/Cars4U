@@ -366,7 +366,7 @@ This project is licensed under the **MIT License**.
 <a id="contact"></a>
 ## 📬 Contact
 
-[ackodavidoff-png](https://github.com/ackodavidoff-png/Cars4U)
+[ackodavidoff-png](https://github.com/ackodavidoff-png/)
 
 Project Link: [https://github.com/ackodavidoff-png/Cars4U](https://github.com/ackodavidoff-png/Cars4U)
 
