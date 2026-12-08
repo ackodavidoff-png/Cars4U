@@ -29,5 +29,13 @@ namespace WebApplication1.GCommon
         public const string FavoriteAddFailed = "Failed to add car to favorites! Please try again later!";
         public const string FavoriteRemovedSuccessfully = "Car removed from favorites successfully!";
         public const string FavoriteRemoveFailed = "Failed to remove car from favorites! Please try again later!";
+
+        //Notification messages
+        public const string NotificationSentSuccessfully = "Notification sent successfully!";
+        public const string NotificationSendFailed = "Failed to send notification! Please try again later!";
+        public const string NotificationDeletedSuccessfully = "Notification deleted successfully!";
+        public const string NotificationDeleteFailed = "Failed to delete notification! Please try again later!";
+        public const string NotificationDeletedAllSuccessfully = "All notifications deleted successfully!";
+        public const string NotificationDeleteAllFailed = "Failed to delete all notifications! Please try again later!";
     }
 }

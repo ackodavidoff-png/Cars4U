@@ -18,11 +18,13 @@ namespace WebApplication1.Controllers
     public class AdminController : BaseAdminController
     {
         private readonly IAdminService adminService;
+        private readonly INotificationService notificationService;
         private readonly UserManager<ApplicationUser> userManager;
         private readonly RoleManager<IdentityRole> roleManager;
-        public AdminController(IAdminService adminService, UserManager<ApplicationUser> userManager, RoleManager<IdentityRole> roleManager)
+        public AdminController(IAdminService adminService, INotificationService notificationService, UserManager<ApplicationUser> userManager, RoleManager<IdentityRole> roleManager)
         {
             this.adminService = adminService;
+            this.notificationService = notificationService;
             this.userManager = userManager;
             this.roleManager = roleManager;
         }
@@ -191,17 +193,58 @@ namespace WebApplication1.Controllers
                 TownName = car.Seller.Town.Name,
                 Email = car.Seller.Email,
                 PhoneNumber = car.Seller.PhoneNumber,
+                NotificationMessage = "Your car listing was deleted by an administrator.",
+                NotificationComment = null
             };
             return View(viewModel);
         }
         [HttpPost]
-        public async Task<IActionResult> DeleteCarConfirmation(Guid id)
+        public async Task<IActionResult> DeleteCarConfirmation(Guid id, string notificationMessage, string? notificationComment)
         {
+            Car? car = await adminService.GetCarByIdAsync(id);
+            if (car == null)
+            {
+                return NotFound();
+            }
+
+            if (string.IsNullOrWhiteSpace(notificationMessage))
+            {
+                ModelState.AddModelError(nameof(notificationMessage), "The notification message is required.");
+
+                DeleteCarViewModel model = new DeleteCarViewModel
+                {
+                    Id = car.Id,
+                    Image = car.Image,
+                    Brand = car.Brand,
+                    Model = car.Model,
+                    Year = car.Year,
+                    Price = car.Price,
+                    CreatedOn = car.CreatedOn,
+                    SellerId = car.SellerId,
+                    SellerFirstName = car.Seller.FirstName,
+                    SellerLastName = car.Seller.LastName,
+                    SellerUsername = car.Seller.UserName,
+                    TownName = car.Seller.Town.Name,
+                    Email = car.Seller.Email,
+                    PhoneNumber = car.Seller.PhoneNumber,
+                    NotificationMessage = notificationMessage,
+                    NotificationComment = notificationComment
+                };
+
+                return View("DeleteCar", model);
+            }
+
             bool isCarDeleted = await adminService.DeleteCarAsync(id);
             if (!isCarDeleted)
             {
                 return BadRequest();
             }
+
+            await notificationService.SendNotificationAsync(
+                car.SellerId,
+                notificationMessage,
+                notificationComment);
+
             return RedirectToAction(nameof(CarManager));
         }
         [HttpGet]

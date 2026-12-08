@@ -1,0 +1,15 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using WebApplication1.Data.Models;
+
+namespace WebApplication1.Services.Core
+{
+    public interface INotificationService
+    {
+        Task<IEnumerable<Notification>> GetNotificationsForUserAsync(string userId);
+        Task<bool> SendNotificationAsync(string receiverId, string message, string? comment);
+        Task<bool> DeleteNotificationAsync(string userId, Guid notificationId);
+        Task<bool> DeleteAllNotificationForUserAsync(string userId);
+    }
+}

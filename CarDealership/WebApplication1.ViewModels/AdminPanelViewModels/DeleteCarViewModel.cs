@@ -1,6 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.ComponentModel.DataAnnotations;
+using static WebApplication1.GCommon.EntityConstants;
 
 namespace WebApplication1.ViewModels.AdminPanelViewModels
 {
@@ -20,5 +19,13 @@ namespace WebApplication1.ViewModels.AdminPanelViewModels
         public string TownName { get; set; } = null!;
         public string Email { get; set; } = null!;
         public string PhoneNumber { get; set; } = null!;
+
+        [Required]
+        [StringLength(NotificationMessageMaxLength, MinimumLength = NotificationMessageMinLength)]
+        public string NotificationMessage { get; set; } = "Your car listing was deleted by an administrator.";
+
+        [StringLength(NotificationCommentMaxLength, MinimumLength = NotificationCommentMinLength)]
+        public string? NotificationComment { get; set; }
+
     }
 }

@@ -51,12 +51,14 @@ namespace WebApplication1
             builder.Services.AddScoped<ITownService, TownService>();
             builder.Services.AddScoped<IAdminService, AdminService>();
             builder.Services.AddScoped<IHomeService, HomeService>();
+            builder.Services.AddScoped<INotificationService, NotificationService>();
 
             //repositories
             builder.Services.AddScoped<ICarRepository, CarRepository>();
             builder.Services.AddScoped<IFavoriteRepository, FavoriteRepository>();
             builder.Services.AddScoped<ITownRepository, TownRepository>();
             builder.Services.AddScoped<IUserRepository, UserRepository>();
+            builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
 
             WebApplication app = builder.Build();
 

@@ -1,0 +1,52 @@
+﻿@using WebApplication1.ViewModels.AdminPanelViewModels
+@using static WebApplication1.GCommon.ApplicationConstants
+@model DeleteCarViewModel
+@{
+    ViewBag.Title = "Delete car confiration (Only for admins)";
+}
+<h1>Are you sure you want to delete this car?</h1>
+@if (Model.Image == null)
+{
+    <img src="/NoPhoto.png" alt="" style="width: 120px; height: 80px; object-fit: cover;" />
+}
+else
+{
+    <img src="@Url.Action("Image", "Car", new { id = Model.Id })" alt="No photo" style="width: 120px; height: 80px; object-fit: cover;" />
+}
+<p>ID: @Model.Id</p>
+<p>Brand: @Model.Brand</p>
+<p>Model: @Model.Model</p>
+<p>Year: @Model.Year</p>
+<p>Price: @Model.Price.ToString(PriceFormat)</p>
+<p>Created on: @Model.CreatedOn.ToString(DateFormat)</p>
+<h2>Seller information</h2>
+<p>First name: @Model.SellerFirstName</p>
+<p>Last name: @Model.SellerLastName</p>
+<p>Username: @Model.SellerUsername</p>
+<p>Town: @Model.TownName</p>
+<p>Email: @Model.Email</p>
+<p>Phone number: @Model.PhoneNumber</p>
+<form asp-action="DeleteCarConfirmation" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label asp-for="NotificationMessage" class="form-label">Notification message</label>
+        <input asp-for="NotificationMessage" class="form-control" maxlength="100" />
+        <span asp-validation-for="NotificationMessage" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="NotificationComment" class="form-label">Comment to the user</label>
+        <textarea asp-for="NotificationComment" class="form-control" maxlength="500" rows="4"></textarea>
+        <span asp-validation-for="NotificationComment" class="text-danger"></span>
+        <span asp-validation-for="NotificationComment" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-danger">Delete and send notification</button>
+    <a asp-action="CarManager" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

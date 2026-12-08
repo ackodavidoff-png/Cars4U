@@ -1,0 +1,41 @@
+﻿@using WebApplication1.ViewModels.NotificationViewModels
+@model IEnumerable<NotificationIndexViewModel>
+@{
+    ViewBag.Title = "Notifications";
+}
+<h1>Notifications</h1>
+@if (!Model.Any())
+{
+    <p>No notifications available.</p>
+}
+else
+{
+    <form asp-area="" asp-controller="Notification" asp-action="DeleteAll" method="post">
+        <button type="submit" class="btn btn-danger">Delete All</button>
+    </form>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Message</th>
+                <th>Comment</th>
+                <th>Sent At</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var notification in Model)
+            {
+                <tr>
+                    <td>@notification.Message</td>
+                    <td>@notification.Comment</td>
+                    <td>@notification.SentAt</td>
+                    <td>
+                        <form asp-area="" asp-controller="Notification" asp-action="Delete" asp-route-notificationId="@notification.Id" method="post">
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

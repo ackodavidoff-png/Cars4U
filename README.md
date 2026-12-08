@@ -87,7 +87,6 @@ dotnet ef database update --project WebApplication1.Data --startup-project WebAp
 
 ```bash
 dotnet run
-dotnet ef database update --project WebApplication1.Data --startup-project WebApplication1
 ```
 
 The app will be available at `https://localhost:5087` or `https://localhost:7083`.

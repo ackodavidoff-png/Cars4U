@@ -25,5 +25,10 @@
         public const int UsernameMinLength = 5;
         public const int UsernameMaxLength = 50;
         public const string PhoneNumberRegexPattern = @"0\d{9}";
+        //Notification
+        public const int NotificationMessageMinLength = 5;
+        public const int NotificationMessageMaxLength = 100;
+        public const int NotificationCommentMinLength = 5;
+        public const int NotificationCommentMaxLength = 500;
     }
 }

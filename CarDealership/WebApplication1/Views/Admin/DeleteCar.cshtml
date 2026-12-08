@@ -27,7 +27,25 @@ else
 <p>Email: @Model.Email</p>
 <p>Phone number: @Model.PhoneNumber</p>
 <form asp-action="DeleteCarConfirmation" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
     <input type="hidden" asp-for="Id" />
-    <button type="submit" class="btn btn-danger">Yes</button>
-    <a asp-action="CarManager" class="btn btn-secondary">No</a>
+
+    <div class="mb-3">
+        <label asp-for="NotificationMessage" class="form-label">Notification message</label>
+        <input asp-for="NotificationMessage" class="form-control" maxlength="100" />
+        <span asp-validation-for="NotificationMessage" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="NotificationComment" class="form-label">Comment to the user</label>
+        <textarea asp-for="NotificationComment" class="form-control" maxlength="500" rows="4"></textarea>
+        <span asp-validation-for="NotificationComment" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-danger">Delete and send notification</button>
+    <a asp-action="CarManager" class="btn btn-secondary">Cancel</a>
 </form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

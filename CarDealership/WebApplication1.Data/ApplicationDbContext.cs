@@ -16,6 +16,7 @@ namespace WebApplication1.Data
         public virtual DbSet<Car> Cars { get; set; } = null!;
         public virtual DbSet<Town> Towns { get; set; } = null!;
         public virtual DbSet<Favorite> Favorites { get; set; } = null!;
+        public virtual DbSet<Notification> Notifications { get; set; } = null!;
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
         }

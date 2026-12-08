@@ -309,6 +309,35 @@ namespace WebApplication1.Data.Migrations
                     b.ToTable("Favorites");
                 });
 
+            modelBuilder.Entity("WebApplication1.Data.Models.Notification", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Comment")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("ReceiverId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("SentAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ReceiverId");
+
+                    b.ToTable("Notifications");
+                });
+
             modelBuilder.Entity("WebApplication1.Data.Models.Town", b =>
                 {
                     b.Property<int>("Id")
@@ -553,6 +582,17 @@ namespace WebApplication1.Data.Migrations
                     b.Navigation("ApplicationUser");
 
                     b.Navigation("Car");
+                });
+
+            modelBuilder.Entity("WebApplication1.Data.Models.Notification", b =>
+                {
+                    b.HasOne("WebApplication1.Data.Models.ApplicationUser", "Receiver")
+                        .WithMany()
+                        .HasForeignKey("ReceiverId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Receiver");
                 });
 
             modelBuilder.Entity("WebApplication1.Data.Models.ApplicationUser", b =>
