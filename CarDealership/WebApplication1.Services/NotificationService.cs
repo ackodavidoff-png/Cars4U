@@ -17,7 +17,7 @@ namespace WebApplication1.Services
             this.notificationRepository = notificationRepository;
             this.userRepository = userRepository;
         }
-        public IEnumerable<Notification> GetNotificationsForUserAsync(string userId)
+        public IEnumerable<Notification> GetNotificationsForUser(string userId)
         {
             return notificationRepository.GetAllAsNoTracking().Where(n => n.ReceiverId == userId).OrderByDescending(n => n.SentAt).ToList();
         }
@@ -101,6 +101,10 @@ namespace WebApplication1.Services
 
         public bool SendNotificationToAllUsers(string message, string? comment)
         {
+            if (string.IsNullOrWhiteSpace(message))
+            {
+                return false;
+            }
             foreach (ApplicationUser user in userRepository.GetAllAsNoTracking())
             {
                 notificationRepository.Add(new Notification

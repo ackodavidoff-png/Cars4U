@@ -27,7 +27,7 @@ namespace WebApplication1.Controllers
             {
                 return RedirectToAction("Login", "User");
             }
-            IEnumerable<NotificationIndexViewModel> notifications = notificationService.GetNotificationsForUserAsync(userId).Select(n => new NotificationIndexViewModel
+            IEnumerable<NotificationIndexViewModel> notifications = notificationService.GetNotificationsForUser(userId).Select(n => new NotificationIndexViewModel
             {
                 Id = n.Id,
                 Message = n.Message,
